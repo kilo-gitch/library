@@ -1,0 +1,27 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - Report Submission</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'img/logo.jpg' %}">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <header>
+        <h2>OLL Mutomo College Library Exam Missing Reports</h2>
+    </header>
+
+    <main>
+        <section class="error-message">
+            <h2>Oops! Something went wrong</h2>
+            <p>We encountered an issue while processing your report.</p>
+            <p><strong>{{ error }}</strong></p>
+            <p>Please try again later or <a href="mailto:support@ollmutomocollege.ac.ke">contact our support team</a> if the issue persists.</p>
+            <p><a href="{% url 'report_missing' %}">Go back to the report form</a></p>
+        </section>
+    </main>
+</body>
+</html>

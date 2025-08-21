@@ -1,0 +1,1159 @@
+body, h1, h2, h3, p, ul, li {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-position: center;
+    background-size: cover;
+    font-family: sans-serif;
+    display: block;
+    flex-direction: column;
+    background-image: url("{% static 'img/lady.jpg' %}");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+
+}
+
+.header {
+    background: #080d45;
+    color: white;
+    padding: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px;
+
+}
+
+.header h1 {
+    font-size: 20px;
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+}
+
+.search-form input[type="search"] {
+    padding: 5px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+}
+
+.search-form button {
+    background-color: #333;
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.search-form button:hover {
+    background-color: #555;
+}
+
+.menu-bar {
+    background: white;
+    text-align: center;
+    padding: 10px;
+    position: relative;
+    z-index: 10;
+}
+
+.menu-bar ul {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    color: white;
+    justify-content: center; 
+}
+
+.menu-bar ul li {
+    width: 150px;
+    margin: 5px;
+    padding: 5px; 
+    font-size: 16px; 
+    position: relative;
+    flex: 1;
+    
+}
+.menu-bar .fa{
+    display: block;
+    float: left;
+    letter-spacing: 10px;
+}
+
+.menu-bar ul li a {
+    text-decoration: none;
+    color: black;
+    display: block;
+    float: left;
+    text-align: center;
+    padding: 15px;
+    position: block;
+
+}
+
+
+.sub-menu-1 {
+    display: none;
+    position: absolute;
+    top: 100%;
+    z-index: 1;
+}
+.sub-menu-1 ul li a{
+    padding: 10px;
+    text-align: left;
+    display: block;
+
+}
+
+.menu-bar ul li:hover .sub-menu-1 {
+    display: block;
+    position: absolute;
+    background: white;
+    margin-top: 15px;
+}
+
+main {
+    flex: 1; 
+    padding: 10px; 
+}
+
+footer {
+    background-color: #080d45;
+    color: white;
+    text-align: center;
+    padding: 5px;
+    font-size: 12px;
+    width: 100%;
+    clear: both;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .search-form {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .menu-bar {
+        flex-direction: column;
+    }
+
+    .menu-bar ul {
+        flex-direction: column;
+        padding: 0;
+    }
+
+    .menu-bar ul li {
+        width: 100%; 
+        margin: 5px 0; 
+        padding: 5px; 
+        font-size: 14px;
+    }
+
+    .logo img {
+        width: 80px; 
+    }
+
+    footer {
+        font-size: 12px; 
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        font-size: 12px; 
+    }
+
+    .search-form input[type="search"] {
+        font-size: 12px; 
+        padding: 5px; 
+    }
+
+    .menu-bar ul li {
+        padding: 5px; 
+    }
+
+    footer {
+        font-size: 10px;
+    }
+    section {
+        padding: 20px;
+        margin: 25px;
+        background-color: white; 
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+}
+section h2 {
+    font-size: 15px;
+    color: black;
+    margin-bottom: 15px;
+    line-height: 1.6;
+    background-color: white;
+   
+
+}
+section ul{
+    background-color: white;
+    
+
+}
+section p{
+    background-color: white;
+
+}
+section h3{
+    background-color: white;
+}
+section h5{
+    color: black;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px;
+    font-size: 15px;
+}
+section ul{
+    margin: 10px 0 20px;
+    padding-left: 20px; 
+}
+
+ section ul li {
+    margin-bottom: 10px;
+    
+}
+.note{
+    background-color: #f9f9f9;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+table, th, td {
+    border: 3px solid black;
+}
+th, td {
+    padding: 12px;
+    text-align: left;
+    background-color: #ddd;
+}
+th {
+    background-color: #28f615;
+}
+caption {
+    font-size: 1.2em;
+    margin: 10px 0;
+}
+
+        .sidebar {
+            width: 250px;
+            padding: 10px;
+            background-color: yellow;
+            border-left: 1px solid #ddd;
+            flex-direction: row-reverse;
+            float: right;
+        
+    
+        
+        }
+        .sidebar h2 {
+            font-size: 18px;
+            margin-top: 0;
+        }
+        .sidebar ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .sidebar ul li {
+            margin-bottom: 10px;
+        }
+        .sidebar ul li a {
+            text-decoration: none;
+            color: #333;
+        }
+        .sidebar ul li a:hover {
+            text-decoration: underline;
+        }
+        .search-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .search-container input[type="text"] {
+            padding: 10px;
+            width: 300px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .search-container button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .search-container button:hover {
+            background-color: #45a049;
+        }
+        
+        .courses {
+            margin-bottom: 20px;
+        }
+        
+        .course-list {
+            display: block;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .course {
+            flex: 1;
+            min-width: 220px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            background-color: #f9f9f9;
+        }
+        
+        .course h3 {
+            margin-top: 0;
+        }
+        
+        .course a {
+            display: block;
+            color: #4CAF50;
+            text-decoration: none;
+            margin: 5px 0;
+        }
+        
+        .course a:hover {
+            text-decoration: underline;
+        }
+        
+        .report-missing {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .report-missing a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .report-missing a:hover {
+            text-decoration: underline;
+        } 
+        .contact-info, .contact-form {
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 5px rgba(0,0,0,0.1);
+            margin-bottom: 2px;
+            padding: 2px;
+        }
+        
+        .contact-info address {
+            font-style: normal;
+            line-height: 1.5;
+        }
+        
+        .contact-info a {
+            color: #006400;
+            text-decoration: none;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+        
+        
+        .contact-form form {
+            display: grid;
+            gap: 1rem;
+        }
+        
+        .contact-form label {
+            font-weight: bold;
+        }
+        
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .contact-form button {
+            background-color: #006400;
+            color: #fff;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .contact-form button:hover {
+            background-color: #004d00;
+        }     
+        .survey-form {
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            max-width: 1100px;
+            display: inline-block;
+        
+    
+            
+        }
+        
+        .survey-form h2 {
+            margin-top: 0;
+            color: #006400;
+        }
+        
+        fieldset {
+            border: none;
+            margin: 0;
+            padding: 0;
+            margin-bottom: 1.5rem;
+            
+        }
+        
+        legend {
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            margin-bottom: 1rem;
+        }
+        
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 0.5rem;
+        }
+        input[type="e-books"] {
+            padding: 10px; 
+            margin-bottom: 10px; 
+            border: 1px solid #ccc; 
+            border-radius: 4px; 
+            font-size: 16px; 
+        }
+        
+        input[type="button"] {
+            padding: 10px 20px; 
+            background-color: #007BFF; 
+            color: white; 
+            border: none;
+            border-radius: 4px; 
+            cursor: pointer; 
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        input[type="button"]:hover {
+            background-color: #0056b3;
+        }
+        
+        button {
+            background-color: #006400;
+            color: #fff;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+        
+        button:hover {
+            background-color: #004d00;
+        }
+        .comments-form {
+            padding: 2rem;
+            max-width: 500px;
+            margin: 2rem auto;
+            background-color: green;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .comments-form h2 {
+            margin-top: 0;
+            color: #006400;
+        }
+.logo img{
+    float: left;
+    width: 120px;
+    height: auto;
+}
+.logo{
+    float: left;
+    width: 150px;
+    height: auto;
+}
+.post {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.post:hover {
+    background: #f1f1f1;
+}
+
+.download-button {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 15px;
+    background: #28a745; 
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.download-button:hover {
+    background: #218838; 
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    main {
+        padding: 10px;
+    }
+
+    .post {
+        padding: 10px;
+    }
+}
+/* Mobile styles */
+@media (max-width: 768px) { 
+    .sub-menu-1 {
+        position: static; 
+        display: none;
+        width: 100%;
+    }
+
+    /* Ensure sub-menus display when the parent is clicked */
+    .menu-bar li.active .sub-menu-1 {
+        display: block; 
+    }
+
+    .menu-bar li {
+        position: relative; 
+    }
+
+    /* Ensuring the sub-menu appears below the parent */
+    .menu-bar li .sub-menu-1 {
+        display: block;
+        margin-top: 0;
+    }
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+    
+}
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+}
+
+.card-wrapper {
+    max-width: 400px;
+    margin: auto;
+    background-color: #f9f9f9; 
+    border-radius: 10px; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); 
+    overflow: hidden;
+    padding: 10px;
+    display: static;
+}
+
+.card-list {
+    list-style-type: none; 
+    padding: 0; 
+    margin: 0; 
+}
+
+.card-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px; 
+    text-align: center; 
+}
+
+.card-logo {
+    width: 425px; 
+    height: auto; 
+    margin-bottom: 15px; 
+    position: relative;
+    z-index: 1;
+}
+
+.badge {
+    background-color: #007bff;
+    color: white; 
+    padding: 4px 12px;
+    border-radius: 5px; 
+    font-size: 14px; 
+    margin-bottom: 10px; 
+}
+
+.card.title {
+    font-size: 16px; 
+    font-weight: 400;
+    color: #333; 
+    margin-bottom: 20px; 
+}
+
+.material-symbols-rounded {
+    background-color: #007bff;
+    color: white; 
+    border: none; 
+    border-radius: 5px;
+    padding: 10px 15px;
+    cursor: pointer; 
+    transition: background-color 0.3s; 
+}
+
+.material-symbols-rounded:hover {
+    background-color: #0056b3; 
+}
+.swiper {
+    width: 600px;
+    height: 300px;
+  }
+  .swiper-container {
+    position: relative; 
+}
+
+.swiper-button-next, .swiper-button-prev {
+    color: white; 
+    position: absolute;
+    top: 50%; 
+    transform: translateY(-50%); 
+    z-index: 10; 
+}
+
+.swiper-button-next {
+    right: 10px; 
+}
+
+.swiper-button-prev {
+    left: 10px; 
+}
+
+/* Reset some default styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f8f8;
+}
+
+/* Navigation Styles */
+nav {
+    background-color: white;
+    position: relative;
+}
+
+.menu-wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+/* Toggler styles */
+.toggler {
+    display: none; /* Hide checkbox for mobile toggling */
+}
+
+.hamburger {
+    cursor: pointer;
+    display: none; /* Hide hamburger by default */
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 30px;
+}
+
+/* Hamburger bars */
+.hamburger div {
+    height: 3px;
+    width: 100%;
+    background-color: black;
+    display: none;
+}
+
+
+
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .menu-bar {
+        display: none;
+        flex-direction: column; 
+        width: 100%;
+        position: absolute;
+        top: 300px;
+        left: 0;
+        
+        z-index: 1000;
+    }
+
+    .menu-bar.active {
+        display: flex; 
+    }
+
+    .hamburger {
+        display: none;
+        margin-left: auto;
+    }
+
+    .menu-wrap {
+        justify-content: space-between;
+    }
+
+}
+@media (max-width: 768px) 
+{
+    table {
+        font-size: 0.9em;
+    }
+
+    .sidebar {
+        margin-top: 20px;
+    }
+    
+}
+
+@media (max-width: 480px) {
+    }
+    
+    table {
+        font-size: 0.8em;
+    }
+
+    footer {
+        font-size: 0.9em;
+    }
+    .sub-menu-1 {
+        display: none;  
+        background-color: white;
+        z-index: 10; 
+    }
+    
+    .menu-bar > ul > li.active > .sub-menu-1 {
+        display: block; 
+    }
+
+/* Mobile and tablet responsiveness */
+@media (max-width: 768px) {
+    .sub-menu-2 {
+        max-width: 100%; /* Full width for smaller screens */
+        padding: 10px; /* Less padding */
+        overflow: hidden;
+
+    }
+
+    .sub-menu-2 h2 {
+        font-size: 1.5rem; /* Smaller heading for mobile */
+    }
+
+    .resource-cards {
+        flex-direction: column; /* Stack cards vertically on mobile */
+        align-items: center; /* Center cards */
+        gap: 10px; /* Less gap between cards */
+    }
+
+    .card {
+        width: 100%; /* Make cards full-width on small screens */
+        max-width: 350px; /* Limit card width */
+    }
+
+    .swiper-pagination {
+        bottom: 5px; /* Adjust pagination position */
+    }
+
+    .swiper-button-next,
+    .swiper-button-prev {
+        padding: 5px; /* Smaller navigation button size */
+    }
+}
+/* General Styling for Sub-Menu 2 */
+.sub-menu-2 {
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+
+/* Swiper Container */
+.swiper-container {
+    width: 100%;
+    height: 100%;
+    padding: 20px 0;
+}
+
+/* Remove Flexbox from Swiper Wrapper */
+.swiper-wrapper {
+    /* No need to force flex here, Swiper will handle the layout */
+    display: block; /* This is the default behavior */
+}
+
+/* Individual Slide (Card) */
+.swiper-slide {
+    /* Remove the fixed width */
+    width: 50%; /* Ensures one slide takes the full container width */
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Hover Effect on Cards */
+.swiper-slide:hover {
+    transform: translateY(-10px); /* Lift effect on hover */
+}
+
+/* Image Styling */
+.resource-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Title and Text Styling */
+h3 {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+p {
+    font-size: 18px;
+    color: #555;
+}
+
+/* News Date Styling */
+.news-date {
+    font-size: 14px;
+    color: black;
+}
+
+/* Button Styling */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #0056b3;
+}
+
+/* Swiper Pagination and Navigation */
+.swiper-pagination {
+    bottom: 10px;
+}
+
+.swiper-button-next, .swiper-button-prev {
+    color: #000;
+    padding: 10px;
+}
+
+@media (max-width: 1200px) {
+    /* Make adjustments for larger tablets and smaller screens */
+    .menu-bar ul li {
+        width: auto;
+        margin: 5px;
+        padding: 10px;
+        font-size: 14px;
+    }
+    
+    .sidebar {
+        width: 100%; /* Full width on smaller screens */
+        padding: 15px;
+        margin-top: 20px;
+        border-left: none; /* Remove the border */
+    }
+
+    .logo img {
+        width: 100px; /* Adjust logo size */
+    }
+
+    .header h1 {
+        font-size: 18px; /* Adjust header font size */
+    }
+
+    .post {
+        padding: 10px; /* Adjust post padding */
+        margin: 10px 0;
+    }
+
+    table th, table td {
+        font-size: 0.9em; /* Adjust table font size */
+    }
+
+    .menu-bar ul li a {
+        padding: 10px; /* Adjust padding for better alignment */
+    }
+}
+
+/* Additional responsiveness for mobile screens */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .search-form {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .menu-bar {
+        flex-direction: column;
+    }
+
+    .menu-bar ul {
+        flex-direction: column;
+        padding: 0;
+    }
+
+    .menu-bar ul li {
+        width: 100%;
+        margin: 5px 0;
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .sidebar {
+        width: 100%;
+        margin-top: 20px;
+        border-left: none;
+    }
+
+    footer {
+        font-size: 12px;
+    }
+
+    .menu-bar ul li a {
+        padding: 10px; /* Adjust padding for better alignment */
+    }
+
+    .container {
+        flex-direction: column; /* Stack container items vertically */
+        width: 100%;
+    }
+
+    .card-wrapper {
+        max-width: 100%; /* Allow card to take full width */
+        margin: 0;
+    }
+
+    .logo img {
+        width: 80px; /* Adjust logo size */
+    }
+
+    .post {
+        padding: 10px;
+        margin: 10px 0;
+    }
+
+    .swiper-container {
+        width: 100%; /* Make swiper container take full width */
+    }
+
+    .sidebar ul li a {
+        padding: 10px; /* Adjust sidebar list items */
+    }
+
+    .swiper-button-next, .swiper-button-prev {
+        padding: 5px;
+    }
+
+    .sub-menu-1 {
+        width: 100%;
+        position: static;
+    }
+
+}
+
+/* Further responsiveness for very small screens (max-width: 480px) */
+@media (max-width: 480px) {
+    .header {
+        font-size: 12px;
+    }
+
+    .search-form input[type="search"] {
+        font-size: 12px;
+        padding: 5px;
+    }
+
+    .menu-bar ul li {
+        padding: 5px;
+    }
+
+    footer {
+        font-size: 10px;
+    }
+
+    .menu-bar ul li a {
+        padding: 10px; /* Adjust padding for better alignment */
+    }
+
+    .container {
+        flex-direction: column;
+        width: 100%;
+        padding: 5px;
+    }
+
+    .logo img {
+        width: 70px; /* Adjust logo size */
+    }
+
+    .card-wrapper {
+        max-width: 100%;
+        margin: 0;
+        padding: 10px;
+    }
+
+    .card-list {
+        flex-direction: column; /* Stack cards vertically on mobile */
+    }
+
+    .course-list {
+        flex-direction: column; /* Stack courses vertically */
+    }
+
+    table th, table td {
+        font-size: 0.8em; /* Adjust font size for smaller screens */
+    }
+
+    .swiper-container {
+        width: 100%; /* Make swiper container take full width */
+    }
+
+    .sidebar {
+        width: 100%;
+        margin-top: 20px;
+        padding: 10px;
+    }
+
+    .comments-form {
+        padding: 1rem;
+    }
+
+    .comments-form h2 {
+        font-size: 1rem; /* Adjust font size */
+    }
+
+    .survey-form {
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .survey-form h2 {
+        font-size: 1rem; /* Adjust font size */
+    }
+}
+.report-missing form{
+    width: 20px;
+}
+        /* WhatsApp Chat Icon Styles */
+        .whatsapp-chat {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .whatsapp-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #25D366;
+            padding: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp-icon:hover {
+            transform: scale(1.1);
+        }
+
+
+ 
+     
+
+        

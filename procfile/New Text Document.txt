@@ -1,0 +1,1 @@
+web: gunicorn kmtc_library.wsgi --log-file -

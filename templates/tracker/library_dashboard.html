@@ -1,0 +1,115 @@
+<!-- templates/librarian_dashboard.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Librarian Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f6f8;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background: #1976d2;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        tr:hover {
+            background: #e3f2fd;
+        }
+
+        a {
+            background: #4caf50;
+            color: white;
+            padding: 6px 12px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        a:hover {
+            background: #388e3c;
+        }
+
+        .status-available {
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        .status-overdue {
+            color: red;
+            font-weight: bold;
+        }
+
+        .status-borrowed {
+            color: #f57c00;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>📖 Librarian Dashboard</h2>
+
+    <table>
+        <tr>
+            <th>User</th>
+            <th>Book</th>
+            <th>Borrow Date</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        {% for record in borrow_records %}
+        <tr>
+            <td>{{ record.user.username }}</td>
+            <td>{{ record.book.title }}</td>
+            <td>{{ record.borrow_date }}</td>
+            <td>{{ record.due_date }}</td>
+            <td>
+                {% if record.returned %}
+                    <span class="status-available">Available</span>
+                {% elif record.is_overdue %}
+                    <span class="status-overdue">Overdue</span>
+                {% else %}
+                    <span class="status-borrowed">Borrowed</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if not record.returned %}
+                    <a href="{% url 'return_book' record.id %}">Mark as Returned</a>
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

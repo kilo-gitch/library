@@ -1,0 +1,50 @@
+{% extends '.partials/bases.html' %}
+
+{% block title %}
+Resend Activation Email
+{% endblock %}
+
+{% load static %}
+
+{% block content %}
+
+<div class="ui middle aligned center aligned grid" style="height: 100vh; background-color: #fff9c4;">
+    <div class="column" style="max-width: 300px; background: white; padding: 30px; border-radius: 10px; box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);">
+        <h2 class="ui teal image header">
+            <img src="{% static 'img/logo.jpg' %}" class="ui small image">
+            <div class="content">Resend Activation Email</div>
+        </h2>
+
+        {% include '.partials/messages.html' %}
+
+        <p style="text-align: center; color: #555;">
+            If you haven't received your activation email, enter your email below, and we'll resend it.
+        </p>
+
+        <form class="ui large form" method="post" action="{% url 'resend-activation' %}">
+            {% csrf_token %}
+            <div class="ui stacked segment">
+                <div class="field">
+                    <div class="ui left icon input">
+                        <i class="envelope icon"></i>
+                        <input type="email" name="email" placeholder="Enter your email" required />
+                    </div>
+                </div>
+
+                <button class="ui fluid large teal submit button" type="submit">
+                    <i class="redo icon"></i> Resend Email
+                </button>
+            </div>
+        </form>
+
+        <div class="ui message">
+            <i class="info circle icon"></i> Check your spam/junk folder if you don't see the email.
+        </div>
+
+        <div class="ui message">
+            <i class="arrow left icon"></i> <a href="{% url 'login' %}">Back to Login</a>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

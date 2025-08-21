@@ -1,0 +1,630 @@
+
+.whatsapp-chat {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.whatsapp-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: green;
+    padding: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.whatsapp-icon:hover {
+    transform: scale(1.1);
+}
+
+.menu-wrap {
+position: relative;
+}
+
+
+/* Sidebar Styles */
+.sidebar {
+    height: 100%; /* Full screen height */
+    width: 380px; /* Fixed width */
+    top: 157px;
+    height: calc(90vh - 157px);
+    left: -250px; /* Start hidden off-screen */
+    background-color: white;
+    color: white;
+    padding-top: 20px;
+    z-index: 1000;
+    transition: left 0.3s ease; /* Smooth transition for sliding */
+    overflow-y: auto; /* Allow scrolling if content is too long */
+    display: none;
+}
+
+.sidebar a {
+    padding: 15px;
+    text-decoration: none;
+    font-size: 14px;
+    color: black;
+    display: block;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background-color: #575757;
+}
+
+.sidebar .close-btn {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 36px;
+    color: black;
+    padding: 20px;
+    cursor: pointer;
+}
+
+/* Button to open the sidebar (hamburger) */
+.open-sidebar {
+    font-size: 30px;
+    color: #111;
+    cursor: pointer;
+    margin-right: 20px; /* Move it to the right */
+    padding: 10px;
+    position: absolute;
+    top: 10px; /* Position it near the top */
+    right: 10px; /* Position it to the right side */
+    transition: background-color 0.3s ease;
+}
+
+
+.open-sidebar:hover {
+    background-color: #ddd;
+}
+
+/* Content Area Styles */
+.content {
+    transition: margin-left 0.3s ease;
+
+}
+
+/* Hide hamburger icon on larger screens */
+@media screen and (min-width: 768px) {
+    .open-sidebar {
+        display: none; /* Hide hamburger on larger screens */
+    }
+}
+
+
+/* Display hamburger icon only on small screens */
+@media screen and (max-width: 767px) {
+    .menu-bar {
+        display: none; /* Hide menu on small screens */
+    }
+
+    .open-sidebar {
+        display: block; /* Show hamburger on small screens */
+    }
+}
+
+/* Container to hold both sections */
+.info-links-container {
+display: flex;
+flex-direction: row; /* Keep items side by side */
+justify-content: center; /* Center items */
+align-items: flex-start; /* Align to top */
+gap: 10px; /* Reduce space between Quick Links & Library Info */
+padding: 20px;
+background-color: royalblue;
+}
+
+/* Ensure quick links and library info take equal width */
+.quick-links, .library-info {
+display: block;
+background-color: royalblue;
+width: 100%;
+
+}
+
+/* Quick Links Section */
+/* Quick Links Section */
+.quick-links {
+text-align: left;
+margin: 15px 0;
+padding: 10px;
+background-color: royalblue;
+border-radius: 3px;
+width: 40%;
+}
+
+.quick-links h2 {
+margin-bottom: 10px;
+}
+
+/* Updated to display links in block format */
+.quick-links-container {
+display: flex;
+flex-direction: column;  /* Stack links vertically */
+align-items: left;  /* Center-align the links */
+gap: 10px;
+width: 50%;
+}
+
+.quick-link {
+display: block;  /* Ensure each link takes the full width */
+width: 100%;  /* Adjust width as needed */
+max-width: 400px;  /* Prevent links from becoming too wide */
+text-decoration: none;
+color: white;
+padding: 12px;
+border-radius: 5px;
+text-align: left;
+font-weight: bold;
+transition: background-color 0.3s;
+}
+
+.quick-link:hover {
+background-color: #bbb;
+}
+
+
+/* Library Information Section */
+.library-info {
+padding: 10px;
+text-align: left;
+width: 70%;
+
+}
+.info-grid {
+display: block;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 20px;
+padding: 30px;
+width: 70%;
+}
+.info-box {
+padding: 10px;
+border-radius: 8px;
+text-align: left;
+display: block;
+}
+/* Styling for h2 headers */
+h2 {
+font-size: 15px;
+color: black; /* Dark red */
+text-align: left;
+font-weight: bold;
+text-transform: uppercase;
+margin-bottom: 10px;
+padding-bottom: 8px;
+
+}
+
+
+/* Styling for h3 headers */
+h3 {
+font-size: 16px;
+color: white; /* Dark grey */
+font-weight: bold;
+text-transform: capitalize;
+margin-bottom: 10px;
+padding-bottom: 5px;
+border-left: 5px solid #8B0000;
+padding-left: 10px;
+}
+m {
+font-size: 14px;
+color: white; /* Dark gray for readability */
+line-height: 1.6; /* Improves readability */
+text-align: justify; /* Aligns text for a clean look */
+margin-bottom: 15px;
+padding: 5px;
+display: block;
+}
+
+/* Adjust Library Info */
+.library-info {
+background-color: #450818;
+padding: 20px;
+border-radius: 5px;
+}
+@media screen and (max-width: 768px) {
+.info-links-container {
+flex-direction: column; /* Stack sections vertically */
+gap: 5px; /* Reduce space between sections */
+padding: 10px;
+}
+
+.quick-links, .library-info {
+width: 100%; /* Ensure both sections take full width */
+text-align: left; /* Align text to the left */
+padding: 15px; /* Add padding for better spacing */
+}
+
+.quick-links-container {
+width: 100%; /* Ensure quick links container is responsive */
+align-items: flex-start; /* Align links to the left */
+}
+
+.quick-link {
+width: 100%; /* Make links full width */
+max-width: none; /* Remove max-width */
+}
+
+.info-grid {
+width: 100%; /* Ensure library info takes full width */
+padding: 15px; /* Adjust padding for mobile screens */
+}
+}
+/* Adjust container to align library info, calendar, and photo in a row */
+.library-container {
+display: flex;
+flex-direction: row; 
+justify-content: space-between;
+align-items: flex-start;
+gap: 20px;
+width: 100%;
+padding: 20px;
+background-color: royalblue;
+}
+
+/* Ensure Library Info section takes 50% of width */
+.library-info {
+width: 100%;
+padding: 20px;
+background-color: royalblue;
+color: white;
+border-radius: 5px;
+}
+
+/* Calendar and Photo Section Styling */
+.calendar-section,
+.photo-section {
+width: 55%; 
+background-color:royalblue;
+padding: 15px;
+border-radius: 5px;
+text-align: center;
+}
+
+/* Calendar iframe adjustments */
+.calendar-section iframe {
+width: 100%;
+height: 250px;
+border-radius: 10px;
+color: royalblue;
+}
+
+/* Styling for the library image */
+.photo-section img {
+width: 100%;
+height: auto;
+border-radius: 5px;
+}
+
+/* Responsive Design: Stack sections vertically on small screens */
+@media screen and (max-width: 768px) {
+.library-container {
+flex-direction: column;
+align-items: center;
+}
+
+.library-info,
+.calendar-section,
+.photo-section {
+width: 100%;
+text-align: left;
+}
+.sub-menu-2 {
+    display: flex;
+    justify-content: space-between;  /* Adds space between the swiper and search sections */
+    align-items: flex-start; /* Aligns items to the top */
+    gap: 20px; /* Adds some space between the two sections */
+    flex-wrap: wrap; /* Allows wrapping of items on smaller screens */
+    flex-direction: row;
+  }
+  
+  .swiper-container {
+    flex: 1; /* Ensures the swiper container takes up available space */
+    max-width: 50%; /* Adjust the width based on your design */
+    gap: 10px;
+    height: 70px;
+    overflow: hidden;
+  }
+  
+  .search-library {
+    flex: 1; /* Ensures the search library section takes up available space */
+    max-width: 35%; /* Adjust the width based on your design */
+    background-color: #f4f4f4; /* Optional, background color for search section */
+    padding: 10px;
+    border-radius: 8px; /* Optional, rounded corners */
+  }
+  
+  .search-library h2 {
+    margin-bottom: 10px;
+  }
+  
+  .search-library p {
+    margin-bottom: 20px;
+  }
+  
+  .search-library ul {
+    padding-left: 20px;
+  }
+  
+  .search-library ul li {
+    margin-bottom: 10px;
+  }
+  
+  .search-library input {
+    width: 50%; /* Makes the input field take up the full width */
+    padding: 10px;
+    margin-bottom: 10px; /* Space between the input field and the button */
+    border-radius: 4px; /* Optional, for rounded input */
+    border: 1px solid #ccc; /* Optional, border for the input field */
+  }
+  
+  .search-library button {
+    padding: 10px 20px;
+    background-color: #007bff; /* Button color */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  .search-library button:hover {
+    background-color: #0056b3; /* Darker color on hover */
+  }
+  
+  /* Mobile responsiveness */
+  @media (max-width: 768px) {
+    .sub-menu-2 {
+      flex-direction: column; /* Stack the sections on top of each other */
+      align-items: center; /* Center-align items */
+      gap: 15px; /* Decrease gap between elements */
+    }
+  
+    .swiper-container {
+      max-width: 100%; /* Make swiper take full width on mobile */
+    }
+  
+    .search-library {
+      max-width: 100%; /* Make search section take full width on mobile */
+      padding: 15px; /* Add some padding to make it more comfortable */
+    }
+  
+    .search-library input {
+      width: 100%; /* Make input field take full width */
+    }
+  
+    .search-library button {
+      width: 100%; /* Make the button take full width */
+      padding: 12px 20px; /* Adjust padding for better appearance on mobile */
+    }
+  }
+  
+  /* Additional adjustments for very small screens */
+  @media (max-width: 480px) {
+    .search-library {
+      padding: 10px; /* Adjust padding for small screens */
+    }
+  
+    .search-library input {
+      padding: 8px; /* Smaller padding for input on small screens */
+    }
+  
+    .search-library button {
+      padding: 10px 15px; /* Smaller padding for button on small screens */
+    }
+  }
+}  
+
+.sub-menu-2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap; /* Allows wrapping for smaller screens */
+  }
+  
+  .swiper-container {
+    flex: 1;
+    max-width: 50%;
+    gap: 10px;
+  }
+  
+  .search-library {
+    flex: 1;
+    max-width: 45%; /* Adjusted to allow space for both search and messages */
+    background-color: #f4f4f4;
+    padding: 20px;
+    border-radius: 8px;
+  }
+  
+  .library-search-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .library-search {
+    flex: 1;
+  }
+  
+  .library-messages {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .library-messages h2 {
+    margin-bottom: 15px;
+  }
+  
+  .message {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  
+  .message-image {
+    width: 150px;  /* Adjust the size of the images */
+    height: 150px;
+    object-fit: cover;
+    border-radius: 70%; /* Optional: rounded images */
+  }
+  
+  .message-text {
+    flex: 1;
+    font-size: 16px;
+    color: black;
+  }
+  
+  .search-library h2 {
+    margin-bottom: 10px;
+  }
+  
+  .search-library p {
+    margin-bottom: 20px;
+  }
+  
+  .search-library input {
+    width: 30%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+  }
+  
+  .search-library button {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  .search-library button:hover {
+    background-color: #0056b3;
+  }
+  
+  /* Mobile responsiveness */
+  @media (max-width: 768px) {
+    .sub-menu-2 {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .swiper-container, .search-library {
+      max-width: 100%;
+    }
+  
+    .library-search-container {
+      flex-direction: column;
+      gap: 15px;
+    }
+  
+    .library-messages {
+      flex-direction: column;
+      gap: 10px;
+    }
+  
+    .message {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  
+    .message-image {
+      width: 50px;
+      height: 50px;
+    }
+  
+    .message-text {
+      font-size: 14px;
+    }
+    .search-library input {
+      width: 70%;
+
+  }
+}
+  
+
+  /* E-Resources Section */
+.e-resources-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* This will create 2 equal-width columns */
+  gap: 10px; /* Space between items */
+  margin-top: 10px;
+}
+
+/* Each item styling */
+.resource-item {
+  border: 1px solid #ccc;
+  border-radius: 2px;
+  padding: 5px;
+  text-align: center;
+  background-color: #f9f9f9;
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Hover effect for the items */
+.resource-item:hover {
+  transform: scale(1.05); /* Scale item when hovered */
+}
+
+/* Button Styling */
+.blue-btn {
+  background-color: #007BFF;
+  color: white;
+  border: none;
+  border-radius: 2px;
+  padding: 10px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.blue-btn:hover {
+  background-color: #0056b3;
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+  .e-resources-container {
+      grid-template-columns: repeat(2, 1fr); /* Two items per row on medium screens */
+  }
+}
+
+@media (max-width: 480px) {
+  .e-resources-container {
+      grid-template-columns: 1fr; /* One item per row on smaller screens */
+  }
+}
+
+footer .social-media {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+  font-size: 20px;
+  color: white;
+}
+
+footer .social-media a i {
+  margin-right: 5px; /* Space between icon and text */
+}
+
+footer .social-media a:hover {
+  color: #0073e6; /* Change color on hover */
+}
+
+
+
+
+
+
+
+
+

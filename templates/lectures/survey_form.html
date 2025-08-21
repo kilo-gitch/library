@@ -1,0 +1,54 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLL Mutomo College Library Survey</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+    <style>
+        /* Centering the form and making it responsive */
+        .form-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        iframe {
+            width: 100%;
+            max-width: 900px;  /* Max width for large screens */
+            height: 800px;
+            border: none;
+        }
+
+        @media (max-width: 768px) {
+            iframe {
+                height: 600px; /* Reduce height on smaller screens */
+            }
+        }
+
+        @media (max-width: 480px) {
+            iframe {
+                height: 500px; /* Further reduce height for phones */
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>OLL Mutomo College Library Survey</h1>
+    </header>
+    
+    <main>
+        <div class="form-container">
+            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSc4y-45oz21WxQULLP1NrudcZxEbjptXUPHUsmedzhbEd3ovA/viewform?embedded=true">
+                Loading…
+            </iframe>
+        </div>
+    </main>
+</body>
+</html>
+

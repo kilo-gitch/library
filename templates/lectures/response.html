@@ -1,0 +1,24 @@
+{% load static %}
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Survey Responses</title>
+</head>
+<body>
+    <h1>Survey Responses</h1>
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Response</th>
+        </tr>
+        {% for response in responses %}
+        <tr>
+            <td>{{ response.name }}</td>
+            <td>{{ response.response }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

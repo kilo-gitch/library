@@ -1,0 +1,69 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>user services</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'img/logo.jpg' %}">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+</head>
+<body>
+    <header>
+        <div class="header">
+            <div class="logo">
+                <img src="{% static 'img/logo.jpg' %}" alt="library logo">
+            </div>
+            <div class="header-title">
+                <h1>OLL Mutomo College Library</h1>
+                <form action="{% url 'menu_search' %}" method="get" class="search-form">
+                    <input type="search" id="search" name="search" placeholder="Search..." aria-label="Search">
+                    <button type="submit"><i class="fa fa-search"></i></button>
+                </form>
+            </div>
+        </div>
+    </header>
+</header>
+
+    <section id="library profile"> 
+        <h5>USER SERVICES</h5>
+    <h2>we offer a variety of user services to support your academic progress and research</h2>
+    <section id="libraryprofile">
+        <h3>Information desk</h3>
+         <h2>Our Information Desk is available to assist you with inquiries about library services, resources, and facilities</h2>
+         <ul>
+            <li>Assistance with Finding Materials</li>
+            <li>Help with Library Systems</li>
+            <li>General Information and Guidance</li>
+        </ul>
+        </section>
+        <section>
+            <h3>Research Assistance</h3>
+            <p>Get help with your research projects through our dedicated research assistance services.</p>
+            <ul>
+                <li>One-on-One Research Consultations</li>
+                <li>Workshops and Seminars</li>
+                <li>Access to Research Databases</li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>Study Rooms</h3>
+            <p>Reserve one of our study rooms for group or individual study sessions.</p>
+            <ul>
+                <li>Booking System</li>
+                <li>Group Study Rooms</li>
+                <li>Quiet Study Areas</li>
+            </ul>
+        </section>
+        </section>
+    </main>
+<footer>
+ <p>&copy; 2024 OLL Mutomo College Library. All rights reserved.</p>
+<p><a href="privacy-policy.html">Privacy Policy</a> | <a href="terms-of-service.html">Terms of Service</a></p>
+ </footer>
+</body>
+</html>

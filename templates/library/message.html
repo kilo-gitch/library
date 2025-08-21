@@ -1,0 +1,25 @@
+{% extends '.partials/bases.html' %}
+
+
+{% block title %}
+Librarian Messages
+{% endblock %}
+
+{% load static %}
+
+{% block content %}
+<link rel="icon" type="image/x-icon" href="{% static 'img/logo.jpg' %}">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<div class="library-messages-section">
+    <h2>Librarian Messages</h2>
+    <div class="library-messages">
+        {% for message in messages %}
+        <h5>{{ message.name }}</h5>
+        <div class="message">
+            <img src="{{ message.image.url }}" alt="Message from {{ message.name }}" class="message-image">
+            <p class="message-text">{{ message.message }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

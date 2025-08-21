@@ -1,0 +1,30 @@
+{% load static %}
+
+<div class="ui middle aligned center aligned grid">
+    <div class="column">
+        <div class="ui menu">
+            <div class="ui container">
+                <a href="{% url 'home' %}" class="header item">
+                    <img class="logo" src="{% static 'img/logo.jpg' %}" />
+                </a>
+                <div class="right item">
+                    <a href="{% url 'lecture_list' %}" class="ui primary button">library services</a>
+                    {% if request.user.is_authenticated %}
+                        <form class="ui large form" method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <input class="ui button" type="submit" value="Sign Out" />
+                        </form>
+                        <span>Logged in as: {{ request.user.username }}</span>
+                    {% else %}
+                        <div class="ui item">
+                            <a href="{% url 'login' %}" class="ui primary button">Login</a>
+                        </div>
+                        <div class="ui item">
+                            <a href="{% url 'register' %}" class="ui primary button">Register</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

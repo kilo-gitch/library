@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rules and regulations</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'img/logo.jpg' %}">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+</head>
+<body>
+    <header>
+        <div class="header">
+            <div class="logo">
+                <img src="{% static 'img/logo.jpg' %}" alt="library logo">
+            </div>
+            <div class="header-title">
+                <h1>OLL Mutomo College Library</h1>
+                <form action="{% url 'menu_search' %}" method="get" class="search-form">
+                    <input type="search" id="search" name="search" placeholder="Search..." aria-label="Search">
+                    <button type="submit"><i class="fa fa-search"></i></button>
+                </form>
+            </div>
+        </div>
+    </header>
+</header>
+    <section id="library profile">
+        <h5>rules and regulations</h5>
+    <h2>Library guidelines and regulations help the library to create a conducive atmosphere for all in pursuit of learning, research and discovery. They are not designed to be punitive</h2>
+        <h3>Guidelines</h3>
+         <li> Library users must identify themselves with either student or staff ID. If lost, please report to the library immediately.</li>
+         <li> Library books removed on the shelves should be left on the desk to be collected by library staff for re-shelving. Willful mis-shelving library books is punishable.</li>
+         <li> Reading space is limited and readers must not reserve seats by leaving personal items on them. Such items will be removed by library staff.</li>
+         <li> All bags, briefcases, overcoats etc should be left at the baggage store at the library entrance.</li>
+         <li> Respect the borrowing guidelines for various categories of books.</li>
+         <li> Be courteous to library staff. They are charged with the duty of giving service to you as well as enforce library regulations.</li>
+                <h3>Regulations</h3>
+                <li> Library items should not be taken out without proper authorization. Theft or attempted theft of library items, equipment, furniture or furnishings is proscribed.</li>
+                <h2> Penalty: Twice the replacement cost of item. Administrative fee of Kshs. 500. Suspension from the library for a maximum period of one academic year. Further college regulations on this clause apply.</h2>
+                <li>  Defacing, mutilating or damaging library items, facilities,equipment, furniture or furnishing or willfully altering or destroying identification marks relating to ownership or location of library items, equipment, furniture or furnishingsis prohibited.</h2>
+                <h2>Penalty: Replacement cost of the item, administrative fee of Ksh. 500, suspension from the library for a maximum period ofone semester.</li>
+                <li> Obtaining or using a library card under false pretenses is not allowed.</li>
+                <h2>Penalty: Suspension from the library for a maximum period of one semester.</h2>
+                <li> Smoking, eating and drinking and sleeping in the library buildings is not allowed.</li>
+                <h2>Penalty: Suspension from the library for a maximum period of one semester.</h2>
+                <li> All communication gadgets including cell phones, pagers, radios, beepers etc should be put on silent mode before entering the library. No call should be made or received in the library.</li>
+                <h2> Penalty: Suspension from the library for a maximum period of one semester.</h2>
+                <li>  The library is a place for silent, private study. Consultations, discussions, group study etc should not be held in the library. The college provides many other areas on campus for this.</li>
+                <h2>Penalty: Suspension from the library for a maximum period of one month.</h2>
+               <li>  Use or possession of items from other libraries that are either overdue or have evidence of having been removed without proper authorization will be confiscated.</li>
+                <h2>Penalty: Additional consultations with the concerned library will be undertaken.</h2>
+                <h2>Penalty: Additional consultations with the concerned library will be undertaken.</h2>
+                <li> A user serving a suspension from the library is required to strictly adhere to the suspension term.</li>
+                <h2> Penalty: Violating a suspension in effect will result to further suspension for a period of one semester in addition to the current term.</h2>
+            </section>
+    </section>
+    </section>
+    <footer>
+        
+        <p>&copy; 2024 OLL Mutomo CollegeLibrary. All rights reserved.</p>
+        <p><a href="privacy-policy.html">Privacy Policy</a> | <a href="terms-of-service.html">Terms of Service</a></p>
+    </footer>
+</body>
+</html>

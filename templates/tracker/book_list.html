@@ -1,0 +1,152 @@
+<!-- templates/book_list.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Available Books</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f6f8;
+            font-size: 16px; /* Base font size */
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .notice {
+            background: #fff3cd;
+            color: #856404;
+            padding: 10px;
+            border-left: 5px solid #ffecb5;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        th {
+            background: #1976d2;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        tr:hover {
+            background: #e3f2fd;
+        }
+
+        a {
+            background: #4caf50;
+            color: white;
+            padding: 6px 12px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+            display: inline-block;
+        }
+
+        a:hover {
+            background: #388e3c;
+        }
+
+        .unavailable {
+            color: red;
+            font-weight: bold;
+        }
+
+        /* ✅ Responsive design for phones */
+        @media screen and (max-width: 768px) {
+            body {
+                font-size: 18px; /* Bigger text for phones */
+                margin: 10px;
+            }
+
+            h2 {
+                font-size: 26px;
+                text-align: center;
+            }
+
+            .notice {
+                font-size: 18px;
+                padding: 12px;
+                text-align: center;
+            }
+
+            table, th, td {
+                font-size: 17px;
+                padding: 10px;
+            }
+
+            a {
+                font-size: 16px;
+                padding: 8px 14px;
+            }
+
+            /* Make table scrollable on small screens */
+            table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Available Books</h2>
+    <div class="notice">
+        📚 Before borrowing a book, make sure you have read the <strong>circulation rules</strong>.
+    </div>
+
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        {% for book in books %}
+        <tr>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>
+                {% if book.status == "Available" %}
+                    {{ book.status }}
+                {% else %}
+                    <span class="unavailable">{{ book.status }}</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if book.status == "Available" %}
+                    <a href="{% url 'borrow_book' book.id %}">Borrow</a>
+                {% else %}
+                    <span class="unavailable">Unavailable</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

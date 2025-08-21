@@ -1,0 +1,73 @@
+<h2>📋 Appointments for Librarian {{ request.user.username }}</h2>
+
+<style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        background: white;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    th, td {
+        padding: 10px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+    th {
+        background-color: #1976d2;
+        color: white;
+    }
+    tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+    tr:hover {
+        background-color: #f1f1f1;
+    }
+    a.action-link {
+        text-decoration: none;
+        padding: 6px 10px;
+        border-radius: 4px;
+        color: white;
+        font-size: 0.9rem;
+    }
+    a.approve {
+        background-color: #4CAF50;
+    }
+    a.reject {
+        background-color: #f44336;
+    }
+    a.approve:hover {
+        background-color: #388E3C;
+    }
+    a.reject:hover {
+        background-color: #d32f2f;
+    }
+</style>
+
+<table>
+<tr>
+    <th>Student</th>
+    <th>Date</th>
+    <th>Reason</th>
+    <th>Status</th>
+    <th>Actions</th>
+</tr>
+{% for appt in appointments %}
+<tr>
+    <td>{{ appt.user.username }}</td>
+    <td>{{ appt.date }}</td>
+    <td>{{ appt.reason }}</td>
+    <td>{{ appt.status }}</td>
+    <td>
+        {% if appt.status == "Pending" %}
+            <a href="{% url 'approve_appointment' appt.id %}" class="action-link approve">✅ Approve</a>
+            <a href="{% url 'reject_appointment' appt.id %}" class="action-link reject">❌ Reject</a>
+        {% else %}
+            {{ appt.status }}
+        {% endif %}
+    </td>
+</tr>
+{% empty %}
+<tr><td colspan="5">No appointments</td></tr>
+{% endfor %}
+</table>
